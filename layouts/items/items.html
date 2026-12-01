@@ -27,7 +27,7 @@
         <div class="tags">
             {{- range $k, $_ := .Params.tags -}}
             {{ if $k }}, {{ end }}
-            <a href="{{ $.Site.BaseURL }}tags/{{ urlize . }}">{{ . }}</a>
+            <a href="{{ $.Site.BaseURL }}tags/{{ replace . " " "-" | urlize }}">{{ . }}</a>
             {{- end -}}
         </div>
         {{ end }}
